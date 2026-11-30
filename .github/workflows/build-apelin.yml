@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo 'd90d3231288f63be874c954aaa00001c7cdde3e5d6e6cf035063fb11030f9835  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'c159600c3cd9fe822412bcafff7fa8825b00de740334778750e373429f30913c  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -91,8 +91,12 @@ jobs:
           swiftformat Apelin/DaemonClient.swift \
             Apelin/Interface/Chats/ChatRuntime.swift \
             Apelin/Interface/Chats/RelayAccountController.swift \
+            Apelin/Interface/Projects/Distribution/DistributionBuildController.swift \
+            Apelin/Interface/Projects/Distribution/DistributionPublishing.swift \
             Apelin/Interface/Projects/Distribution/ProjectDistributionController.swift \
             Apelin/Interface/Projects/RepositoryImport/RepositoryImporter.swift \
+            Apelin/Interface/Root/SidebarController.swift \
+            Apelin/Interface/Settings/Logs/LogViewerController+Menu.swift \
             Packages/ApelinAgent/Package.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Persistence/SessionEventLog.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
