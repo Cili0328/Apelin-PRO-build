@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '0fb715b436ecacf9d24c998087f48da6b25ff6443a13378d38a5f209af450333  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'b583cb7398a75e70a44c10c01d2117c5e34758197321b405adb5cc4db8b9316a  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -88,20 +88,43 @@ jobs:
         run: |
           set -euo pipefail
           cd source/Apelin-fixed
-          swiftformat Apelin/Interface/Chats/ChatController.swift \
-            Apelin/Interface/Chats/Composer/ComposerModelSelection.swift \
-            Apelin/Interface/Chats/Composer/Sections/ComposerModelBar.swift \
+          swiftformat Apelin/DaemonClient.swift \
+            Apelin/Interface/Chats/ChatRuntime.swift \
+            Apelin/Interface/Chats/RelayAccountController.swift \
+            Apelin/Interface/Projects/Distribution/ProjectDistributionController.swift \
+            Apelin/Interface/Projects/RepositoryImport/RepositoryImporter.swift \
+            Packages/ApelinAgent/Package.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Persistence/SessionEventLog.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/Deadline.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderConfiguration.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderRegistration.swift \
-            Packages/ApelinAgent/Tests/ApelinAgentTests/RelayReasoningTests.swift \
-            Tests/ChatTranscript/RelaySelectionCheck.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
+            Packages/ApelinAgent/Sources/ApelinAgent/Tools/ToolRunner.swift \
+            Packages/ApelinAgent/Sources/ApelinAgentWorker/AgentWorker.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/ConversationToolTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/EventCoalescingTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/FailureReasonTests.swift \
+            Packages/ApelinDiagnostics/Package.swift \
+            Packages/ApelinFormats/Package.swift \
+            Packages/ApelinKit/Package.swift \
+            Packages/ApelinKit/Sources/ApelinCore/AsyncDelay.swift \
+            Packages/ApelinKit/Tests/ApelinCoreTests/AsyncDelayTests.swift \
+            Packages/ApelinToolHost/Package.swift \
+            Packages/MarkdownView/Package.swift \
+            Packages/MarkdownView/Tests/CompatibilityTests/LocaleCompatibilityTests.swift \
+            Packages/Runestone/Package.swift \
+            Widgets/Extension/ApelinWidgetsBundle.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
       - name: Check project invariants
         shell: bash
         run: |
           set -euo pipefail
           cd source/Apelin-fixed
           make check 2>&1 | tee "$GITHUB_WORKSPACE/check.log"
+      - name: Compile all native products for iOS 15 before host regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd source/Apelin-fixed
+          make build IOS_SDK_TIER="$BUILD_SDK_TIER" CONFIGURATION=Release SKIP_HARNESS=1 BUILD_NUMBER="$GITHUB_RUN_NUMBER" 2>&1 | tee "$GITHUB_WORKSPACE/ios15-build.log"
       - name: Run relay continuity and reasoning request tests
         timeout-minutes: 30
         shell: bash
