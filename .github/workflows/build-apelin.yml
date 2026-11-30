@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '3ee935603a507919e1d93e4d9e0cb7888940160fc6cec9e6f676303f607364e9  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '52dd3a01c434f93476c80a381948a08b0af89770831db0b7f02f9dbf639c7e42  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -89,10 +89,12 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           swiftformat Apelin/Interface/Chats/ChatController.swift \
-            Apelin/Interface/Chats/ChatModelHeader.swift \
-            Apelin/Interface/Chats/RelayAccountController.swift \
-            Apelin/Interface/Chats/RelayAccountSummary.swift \
-            Apelin/Interface/Settings/Accounts/RelayConfigurationController.swift \
+            Apelin/Interface/Chats/Composer/ComposerModelSelection.swift \
+            Apelin/Interface/Chats/Composer/Sections/ComposerModelBar.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderConfiguration.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderRegistration.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/RelayReasoningTests.swift \
             Tests/ChatTranscript/RelaySelectionCheck.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
       - name: Check project invariants
         shell: bash
@@ -100,13 +102,13 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           make check 2>&1 | tee "$GITHUB_WORKSPACE/check.log"
-      - name: Run relay continuity tests
+      - name: Run relay continuity and reasoning request tests
         timeout-minutes: 30
         shell: bash
         run: |
           set -euo pipefail
           cd source/Apelin-fixed
-          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayCredentialPoolTests|RelayAccountDeskTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
+          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
       - name: Run Swift regression harness
         timeout-minutes: 45
         shell: bash
