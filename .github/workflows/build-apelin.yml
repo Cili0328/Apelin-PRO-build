@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '16c9760e6ebb2957df69c405fe4e2e8c29eb6170cd7257d1d8e551e69b361a88  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '73c2c743ad87c1fb93a3790f5f27ad562a9fbb21033d344ef3b6ed04861f2c44  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -135,12 +135,6 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           make check 2>&1 | tee "$GITHUB_WORKSPACE/check.log"
-      - name: Compile all native products for iOS 15 before host regressions
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd source/Apelin-fixed
-          make build IOS_SDK_TIER="$BUILD_SDK_TIER" CONFIGURATION=Release SKIP_HARNESS=1 BUILD_NUMBER="$GITHUB_RUN_NUMBER" 2>&1 | tee "$GITHUB_WORKSPACE/ios15-build.log"
       - name: Run relay continuity and reasoning request tests
         timeout-minutes: 30
         shell: bash
@@ -155,6 +149,12 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           make harness 2>&1 | tee "$GITHUB_WORKSPACE/harness.log"
+      - name: Compile all native products for iOS 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd source/Apelin-fixed
+          make build IOS_SDK_TIER="$BUILD_SDK_TIER" CONFIGURATION=Release SKIP_HARNESS=1 BUILD_NUMBER="$GITHUB_RUN_NUMBER" 2>&1 | tee "$GITHUB_WORKSPACE/ios15-build.log"
       - name: Build both Debian package flavors
         shell: bash
         run: |
