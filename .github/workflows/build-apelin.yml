@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo 'caea9ffa8b7abab449bde730e8ad19914a747943fc210bb78591285d78168fa9  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '16c9760e6ebb2957df69c405fe4e2e8c29eb6170cd7257d1d8e551e69b361a88  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -117,6 +117,7 @@ jobs:
             Packages/ApelinKit/Sources/ApelinProject/JSON/EmbeddedSchemas.swift \
             Packages/ApelinKit/Sources/ApelinProject/Project/ProjectStore.swift \
             Packages/ApelinKit/Sources/ApelinProtocol/Development/DevelopmentEnvironment.swift \
+            Packages/ApelinKit/Tests/ApelinBuildTests/MacPipelineTests.swift \
             Packages/ApelinKit/Tests/ApelinCoreTests/AsyncDelayTests.swift \
             Packages/ApelinKit/Tests/ApelinProjectTests/ExtensionAndProjectTests.swift \
             Packages/ApelinKit/Tests/ApelinProjectTests/SchemaFixtureTests.swift \
