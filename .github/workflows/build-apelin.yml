@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '73c2c743ad87c1fb93a3790f5f27ad562a9fbb21033d344ef3b6ed04861f2c44  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '157bd55ea9cab130c66c8de6b86ea3332051af82deb167ce34ae7ad66a59a346  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -107,6 +107,7 @@ jobs:
             Packages/ApelinAgent/Sources/ApelinAgent/Tools/ToolRunner.swift \
             Packages/ApelinAgent/Sources/ApelinAgentWorker/AgentWorker.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/ConversationToolTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/EnvironmentPromptTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/EventCoalescingTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/FailureReasonTests.swift \
             Packages/ApelinDiagnostics/Package.swift \
@@ -126,6 +127,7 @@ jobs:
             Packages/MarkdownView/Package.swift \
             Packages/MarkdownView/Tests/CompatibilityTests/LocaleCompatibilityTests.swift \
             Packages/Runestone/Package.swift \
+            Tests/SessionHost/main.swift \
             Widgets/Extension/ApelinWidgetsBundle.swift \
             Widgets/Extension/ChatWidgetRows.swift \
             Widgets/Extension/ChatWidgetStyle.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
