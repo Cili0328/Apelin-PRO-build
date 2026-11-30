@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo 'b583cb7398a75e70a44c10c01d2117c5e34758197321b405adb5cc4db8b9316a  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'd90d3231288f63be874c954aaa00001c7cdde3e5d6e6cf035063fb11030f9835  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -112,7 +112,9 @@ jobs:
             Packages/MarkdownView/Package.swift \
             Packages/MarkdownView/Tests/CompatibilityTests/LocaleCompatibilityTests.swift \
             Packages/Runestone/Package.swift \
-            Widgets/Extension/ApelinWidgetsBundle.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
+            Widgets/Extension/ApelinWidgetsBundle.swift \
+            Widgets/Extension/ChatWidgetRows.swift \
+            Widgets/Extension/ChatWidgetStyle.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
       - name: Check project invariants
         shell: bash
         run: |
