@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo 'c159600c3cd9fe822412bcafff7fa8825b00de740334778750e373429f30913c  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '911c80941ab012e8f1054bf81b1563c37dcdc40d3405545f3073849fb384aee8  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -102,6 +102,8 @@ jobs:
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/Deadline.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderConfiguration.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Skills/BuiltIn/ProjectDescription.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Skills/BuiltIn/TweakDevelopment.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Tools/ToolRunner.swift \
             Packages/ApelinAgent/Sources/ApelinAgentWorker/AgentWorker.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/ConversationToolTests.swift \
@@ -111,7 +113,14 @@ jobs:
             Packages/ApelinFormats/Package.swift \
             Packages/ApelinKit/Package.swift \
             Packages/ApelinKit/Sources/ApelinCore/AsyncDelay.swift \
+            Packages/ApelinKit/Sources/ApelinProject/Extensions/Templates.swift \
+            Packages/ApelinKit/Sources/ApelinProject/JSON/EmbeddedSchemas.swift \
+            Packages/ApelinKit/Sources/ApelinProject/Project/ProjectStore.swift \
+            Packages/ApelinKit/Sources/ApelinProtocol/Development/DevelopmentEnvironment.swift \
             Packages/ApelinKit/Tests/ApelinCoreTests/AsyncDelayTests.swift \
+            Packages/ApelinKit/Tests/ApelinProjectTests/ExtensionAndProjectTests.swift \
+            Packages/ApelinKit/Tests/ApelinProjectTests/SchemaFixtureTests.swift \
+            Packages/ApelinKit/Tests/ApelinProtocolTests/DevelopmentEnvironmentTests.swift \
             Packages/ApelinToolHost/Package.swift \
             Packages/MarkdownView/Package.swift \
             Packages/MarkdownView/Tests/CompatibilityTests/LocaleCompatibilityTests.swift \
