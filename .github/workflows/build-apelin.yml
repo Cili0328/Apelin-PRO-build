@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '5466512641158b63ecf3b2faefcfd2145456686f3b79815e3becbb675d87dac0  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '8b72169587acb415f41043ad75cb464d1fa8f36433a6aadae65cd1be2ee06821  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -105,6 +105,7 @@ jobs:
             Apelind/Session/Agent/AgentConversationRules.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Credentials/RelayCredentialPool.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Journal/SessionJournal.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Persistence/SessionEventLog+Reading.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Persistence/SessionEventLog.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentModelProbeRunner.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
@@ -116,6 +117,7 @@ jobs:
             Packages/ApelinAgent/Sources/ApelinAgentWorker/AgentWorker.swift \
             Packages/ApelinAgent/Sources/ApelinAgentWorker/SignIn/AccountDesk.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/AgentModelProbeRunnerTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/LongLogTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/LongTaskContinuationStateTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/LongTaskContinuationTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/ProviderContinuationRoutingTests.swift \
@@ -152,7 +154,7 @@ jobs:
         run: |
           set -euo pipefail
           cd source/Apelin-fixed
-          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests|AgentModelProbeRunnerTests|LongTask|ProviderContinuation|NetworkRecoveryTests|CompactionTests|EventRelayTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
+          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests|AgentModelProbeRunnerTests|LongTask|LongLogTests|ProviderContinuation|NetworkRecoveryTests|CompactionTests|EventRelayTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
       - name: Run Swift regression harness
         timeout-minutes: 45
         shell: bash
