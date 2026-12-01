@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo 'ad49e1c11d27045d50b77a18cfad962ad313c9975d74ef628222a0ec8979a519  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '42ef52a1c137db4d0f6e4e3ec936dd51aac8279603c9355b80bd550ca3d73c75  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -89,6 +89,7 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           swiftformat Apelin/DaemonClient.swift \
+            Apelin/Application/AppJournal.swift \
             Apelin/Interface/Chats/ChatRuntime.swift \
             Apelin/Interface/Chats/ModelCheckController.swift \
             Apelin/Interface/Chats/RelayAccountController.swift \
@@ -101,6 +102,7 @@ jobs:
             Packages/ApelinAgent/Package.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Persistence/SessionEventLog.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Journal/SessionJournal.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentModelProbeRunner.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/Deadline.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderConfiguration.swift \
@@ -112,6 +114,7 @@ jobs:
             Packages/ApelinAgent/Tests/ApelinAgentTests/EnvironmentPromptTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/EventCoalescingTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/FailureReasonTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/SessionJournalTests.swift \
             Packages/ApelinDiagnostics/Package.swift \
             Packages/ApelinFormats/Package.swift \
             Packages/ApelinKit/Package.swift \
