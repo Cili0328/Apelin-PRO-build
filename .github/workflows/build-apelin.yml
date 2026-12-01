@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '7339821878322383adf10c014c208b469594953ca85221ee912c7a1f79ee5281  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '5c2527f8b850c19f301f306068d9628879e4a25398ce0550d1bd8e90fe1c5ba3  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -89,65 +89,32 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           swiftformat Apelin/DaemonClient.swift \
-            Apelin/Application/AppJournal.swift \
-            Apelin/Interface/Chats/ChatRuntime.swift \
             Apelin/Interface/Chats/ModelCheckController.swift \
             Apelin/Interface/Chats/RelayAccountController.swift \
-            Apelin/Interface/Projects/Distribution/DistributionBuildController.swift \
-            Apelin/Interface/Projects/Distribution/DistributionPublishing.swift \
-            Apelin/Interface/Projects/Distribution/ProjectDistributionController.swift \
-            Apelin/Interface/Projects/RepositoryImport/RepositoryImporter.swift \
-            Apelin/Interface/Root/SidebarController.swift \
-            Apelin/Interface/Settings/Logs/LogViewerController+Menu.swift \
-            Packages/ApelinAgent/Package.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Persistence/SessionEventLog.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
+            Apelind/Dispatch/AgentHandler.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Credentials/RelayCredentialPool.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Journal/SessionJournal.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentModelProbeRunner.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Session/Deadline.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderConfiguration.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Credentials/RelayCredentialPool.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Skills/BuiltIn/ProjectDescription.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Skills/BuiltIn/TweakDevelopment.swift \
-            Packages/ApelinAgent/Sources/ApelinAgent/Tools/ToolRunner.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
             Packages/ApelinAgent/Sources/ApelinAgentWorker/AgentWorker.swift \
-            Packages/ApelinAgent/Tests/ApelinAgentTests/ConversationToolTests.swift \
-            Packages/ApelinAgent/Tests/ApelinAgentTests/EnvironmentPromptTests.swift \
-            Packages/ApelinAgent/Tests/ApelinAgentTests/EventCoalescingTests.swift \
-            Packages/ApelinAgent/Tests/ApelinAgentTests/FailureReasonTests.swift \
-            Packages/ApelinAgent/Tests/ApelinAgentTests/SessionJournalTests.swift \
+            Packages/ApelinAgent/Sources/ApelinAgentWorker/SignIn/AccountDesk.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/AgentModelProbeRunnerTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/RelayCredentialPoolTests.swift \
-            Packages/ApelinDiagnostics/Package.swift \
-            Packages/ApelinFormats/Package.swift \
-            Packages/ApelinKit/Package.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/RelayReasoningTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentWorkerTests/RelayAccountDeskTests.swift \
+            Packages/ApelinKit/Sources/ApelinConsole/ConsoleRunner.swift \
+            Packages/ApelinKit/Sources/ApelinCore/ModelCheckHistory.swift \
             Packages/ApelinKit/Sources/ApelinCore/ModelCheckReport.swift \
             Packages/ApelinKit/Sources/ApelinCore/ModelCheckTypes.swift \
-            Packages/ApelinKit/Sources/ApelinCore/ModelCheckHistory.swift \
+            Packages/ApelinKit/Sources/ApelinProtocol/AppOperation.swift \
             Packages/ApelinKit/Sources/ApelinProtocol/Operations/AgentModelProbe.swift \
-            Packages/ApelinKit/Sources/ApelinProtocol/Envelope.swift \
-            Packages/ApelinKit/Sources/ApelinCore/AsyncDelay.swift \
-            Packages/ApelinKit/Sources/ApelinProject/Extensions/Templates.swift \
-            Packages/ApelinKit/Sources/ApelinProject/JSON/EmbeddedSchemas.swift \
-            Packages/ApelinKit/Sources/ApelinProject/Project/ProjectStore.swift \
-            Packages/ApelinKit/Sources/ApelinProtocol/Development/DevelopmentEnvironment.swift \
-            Packages/ApelinKit/Tests/ApelinBuildTests/MacPipelineTests.swift \
-            Packages/ApelinKit/Tests/ApelinCoreTests/AsyncDelayTests.swift \
-            Packages/ApelinKit/Tests/ApelinCoreTests/ModelCheckTests.swift \
-            Packages/ApelinKit/Tests/ApelinConsoleTests/ServiceTableTests.swift \
+            Packages/ApelinKit/Sources/ApelinProtocol/Operations/AgentSignIn.swift \
+            Packages/ApelinKit/Tests/ApelinConsoleTests/ConsoleRunnerTests.swift \
             Packages/ApelinKit/Tests/ApelinConsoleTests/ConsoleScriptsTests.swift \
-            Packages/ApelinKit/Tests/ApelinProjectTests/ExtensionAndProjectTests.swift \
-            Packages/ApelinKit/Tests/ApelinProjectTests/SchemaFixtureTests.swift \
-            Packages/ApelinKit/Tests/ApelinProtocolTests/DevelopmentEnvironmentTests.swift \
+            Packages/ApelinKit/Tests/ApelinConsoleTests/ServiceTableTests.swift \
+            Packages/ApelinKit/Tests/ApelinCoreTests/ModelCheckTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/ApelinProtocolTests.swift \
-            Packages/ApelinToolHost/Package.swift \
-            Packages/MarkdownView/Package.swift \
-            Packages/MarkdownView/Tests/CompatibilityTests/LocaleCompatibilityTests.swift \
-            Packages/Runestone/Package.swift \
-            Tests/SessionHost/main.swift \
-            Apelind/Dispatch/AgentHandler.swift \
-            Widgets/Extension/ApelinWidgetsBundle.swift \
-            Widgets/Extension/ChatWidgetRows.swift \
-            Widgets/Extension/ChatWidgetStyle.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
+            Tests/SessionHost/main.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
       - name: Check project invariants
         shell: bash
         run: |
@@ -160,7 +127,7 @@ jobs:
         run: |
           set -euo pipefail
           cd source/Apelin-fixed
-          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
+          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests|AgentModelProbeRunnerTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
       - name: Run Swift regression harness
         timeout-minutes: 45
         shell: bash
