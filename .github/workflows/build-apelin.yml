@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '42ef52a1c137db4d0f6e4e3ec936dd51aac8279603c9355b80bd550ca3d73c75  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '7339821878322383adf10c014c208b469594953ca85221ee912c7a1f79ee5281  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -106,6 +106,7 @@ jobs:
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentModelProbeRunner.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/Deadline.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderConfiguration.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Credentials/RelayCredentialPool.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Skills/BuiltIn/ProjectDescription.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Skills/BuiltIn/TweakDevelopment.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Tools/ToolRunner.swift \
@@ -115,6 +116,7 @@ jobs:
             Packages/ApelinAgent/Tests/ApelinAgentTests/EventCoalescingTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/FailureReasonTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/SessionJournalTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/RelayCredentialPoolTests.swift \
             Packages/ApelinDiagnostics/Package.swift \
             Packages/ApelinFormats/Package.swift \
             Packages/ApelinKit/Package.swift \
@@ -122,6 +124,7 @@ jobs:
             Packages/ApelinKit/Sources/ApelinCore/ModelCheckTypes.swift \
             Packages/ApelinKit/Sources/ApelinCore/ModelCheckHistory.swift \
             Packages/ApelinKit/Sources/ApelinProtocol/Operations/AgentModelProbe.swift \
+            Packages/ApelinKit/Sources/ApelinProtocol/Envelope.swift \
             Packages/ApelinKit/Sources/ApelinCore/AsyncDelay.swift \
             Packages/ApelinKit/Sources/ApelinProject/Extensions/Templates.swift \
             Packages/ApelinKit/Sources/ApelinProject/JSON/EmbeddedSchemas.swift \
@@ -135,6 +138,7 @@ jobs:
             Packages/ApelinKit/Tests/ApelinProjectTests/ExtensionAndProjectTests.swift \
             Packages/ApelinKit/Tests/ApelinProjectTests/SchemaFixtureTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/DevelopmentEnvironmentTests.swift \
+            Packages/ApelinKit/Tests/ApelinProtocolTests/ApelinProtocolTests.swift \
             Packages/ApelinToolHost/Package.swift \
             Packages/MarkdownView/Package.swift \
             Packages/MarkdownView/Tests/CompatibilityTests/LocaleCompatibilityTests.swift \
