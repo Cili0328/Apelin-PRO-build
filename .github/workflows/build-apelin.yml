@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '5c2527f8b850c19f301f306068d9628879e4a25398ce0550d1bd8e90fe1c5ba3  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'a59d83a5f3e853fe32b8d618efbd737dd9865d73b1b517aa0f2dd25d8adafbd7  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -89,24 +89,46 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           swiftformat Apelin/DaemonClient.swift \
+            Apelin/Interface/Chats/ChatActions.swift \
+            Apelin/Interface/Chats/ChatContextUsage.swift \
+            Apelin/Interface/Chats/ChatController.swift \
+            Apelin/Interface/Chats/ChatLongTaskController.swift \
+            Apelin/Interface/Chats/ChatRuntime.swift \
+            Apelin/Interface/Chats/ChatSearchController.swift \
+            Apelin/Interface/Chats/ChatStore.swift \
+            Apelin/Interface/Chats/ChatTranscript.swift \
+            Apelin/Interface/Chats/Messages/ChatMessage.swift \
+            Apelin/Interface/Chats/Messages/ChatNoticeRow.swift \
             Apelin/Interface/Chats/ModelCheckController.swift \
             Apelin/Interface/Chats/RelayAccountController.swift \
             Apelind/Dispatch/AgentHandler.swift \
+            Apelind/Session/Agent/AgentConversationRules.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Credentials/RelayCredentialPool.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Journal/SessionJournal.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Persistence/SessionEventLog.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentModelProbeRunner.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSessionConfiguration.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSessionEvent.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/LongTaskContinuationState.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/NetworkRecovery.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderContinuationRouting.swift \
             Packages/ApelinAgent/Sources/ApelinAgentWorker/AgentWorker.swift \
             Packages/ApelinAgent/Sources/ApelinAgentWorker/SignIn/AccountDesk.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/AgentModelProbeRunnerTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/LongTaskContinuationStateTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/LongTaskContinuationTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/ProviderContinuationRoutingTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/RelayCredentialPoolTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/RelayReasoningTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentWorkerTests/EventRelayTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentWorkerTests/RelayAccountDeskTests.swift \
             Packages/ApelinKit/Sources/ApelinConsole/ConsoleRunner.swift \
             Packages/ApelinKit/Sources/ApelinCore/ModelCheckHistory.swift \
             Packages/ApelinKit/Sources/ApelinCore/ModelCheckReport.swift \
             Packages/ApelinKit/Sources/ApelinCore/ModelCheckTypes.swift \
             Packages/ApelinKit/Sources/ApelinProtocol/AppOperation.swift \
+            Packages/ApelinKit/Sources/ApelinProtocol/Operations/Agent.swift \
             Packages/ApelinKit/Sources/ApelinProtocol/Operations/AgentModelProbe.swift \
             Packages/ApelinKit/Sources/ApelinProtocol/Operations/AgentSignIn.swift \
             Packages/ApelinKit/Tests/ApelinConsoleTests/ConsoleRunnerTests.swift \
@@ -114,6 +136,9 @@ jobs:
             Packages/ApelinKit/Tests/ApelinConsoleTests/ServiceTableTests.swift \
             Packages/ApelinKit/Tests/ApelinCoreTests/ModelCheckTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/ApelinProtocolTests.swift \
+            Packages/ApelinKit/Tests/ApelinProtocolTests/LongTaskOptionsTests.swift \
+            Tests/ChatTranscript/RelaySelectionCheck.swift \
+            Tests/ChatTranscript/TurnUsageCheck.swift \
             Tests/SessionHost/main.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
       - name: Check project invariants
         shell: bash
@@ -121,13 +146,13 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           make check 2>&1 | tee "$GITHUB_WORKSPACE/check.log"
-      - name: Run relay continuity and reasoning request tests
+      - name: Run account routing and long task continuation tests
         timeout-minutes: 30
         shell: bash
         run: |
           set -euo pipefail
           cd source/Apelin-fixed
-          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests|AgentModelProbeRunnerTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
+          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests|AgentModelProbeRunnerTests|LongTask|ProviderContinuation|NetworkRecoveryTests|CompactionTests|EventRelayTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
       - name: Run Swift regression harness
         timeout-minutes: 45
         shell: bash
