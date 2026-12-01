@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '157bd55ea9cab130c66c8de6b86ea3332051af82deb167ce34ae7ad66a59a346  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '35954dc959bb09dd92a7a5447e627b197539c134d8374c58c34bfbd6d3e37814  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -90,6 +90,7 @@ jobs:
           cd source/Apelin-fixed
           swiftformat Apelin/DaemonClient.swift \
             Apelin/Interface/Chats/ChatRuntime.swift \
+            Apelin/Interface/Chats/ModelCheckController.swift \
             Apelin/Interface/Chats/RelayAccountController.swift \
             Apelin/Interface/Projects/Distribution/DistributionBuildController.swift \
             Apelin/Interface/Projects/Distribution/DistributionPublishing.swift \
@@ -100,6 +101,7 @@ jobs:
             Packages/ApelinAgent/Package.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Persistence/SessionEventLog.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentModelProbeRunner.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/Deadline.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderConfiguration.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Skills/BuiltIn/ProjectDescription.swift \
@@ -113,6 +115,10 @@ jobs:
             Packages/ApelinDiagnostics/Package.swift \
             Packages/ApelinFormats/Package.swift \
             Packages/ApelinKit/Package.swift \
+            Packages/ApelinKit/Sources/ApelinCore/ModelCheckReport.swift \
+            Packages/ApelinKit/Sources/ApelinCore/ModelCheckTypes.swift \
+            Packages/ApelinKit/Sources/ApelinCore/ModelCheckHistory.swift \
+            Packages/ApelinKit/Sources/ApelinProtocol/Operations/AgentModelProbe.swift \
             Packages/ApelinKit/Sources/ApelinCore/AsyncDelay.swift \
             Packages/ApelinKit/Sources/ApelinProject/Extensions/Templates.swift \
             Packages/ApelinKit/Sources/ApelinProject/JSON/EmbeddedSchemas.swift \
@@ -120,6 +126,9 @@ jobs:
             Packages/ApelinKit/Sources/ApelinProtocol/Development/DevelopmentEnvironment.swift \
             Packages/ApelinKit/Tests/ApelinBuildTests/MacPipelineTests.swift \
             Packages/ApelinKit/Tests/ApelinCoreTests/AsyncDelayTests.swift \
+            Packages/ApelinKit/Tests/ApelinCoreTests/ModelCheckTests.swift \
+            Packages/ApelinKit/Tests/ApelinConsoleTests/ServiceTableTests.swift \
+            Packages/ApelinKit/Tests/ApelinConsoleTests/ConsoleScriptsTests.swift \
             Packages/ApelinKit/Tests/ApelinProjectTests/ExtensionAndProjectTests.swift \
             Packages/ApelinKit/Tests/ApelinProjectTests/SchemaFixtureTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/DevelopmentEnvironmentTests.swift \
@@ -128,6 +137,7 @@ jobs:
             Packages/MarkdownView/Tests/CompatibilityTests/LocaleCompatibilityTests.swift \
             Packages/Runestone/Package.swift \
             Tests/SessionHost/main.swift \
+            Apelind/Dispatch/AgentHandler.swift \
             Widgets/Extension/ApelinWidgetsBundle.swift \
             Widgets/Extension/ChatWidgetRows.swift \
             Widgets/Extension/ChatWidgetStyle.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
