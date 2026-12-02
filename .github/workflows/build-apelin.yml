@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '8dec2c4c443fe298f2916719c34b29ad7140baee2677c713636827305d5dbdf1  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'f858374bd0d468be03881c7e971a0a74bf66902d9c0c2ba25de0bfce24ca61fd  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -88,7 +88,10 @@ jobs:
         run: |
           set -euo pipefail
           cd source/Apelin-fixed
-          swiftformat Apelin/DaemonClient.swift \
+          swiftformat Apelin/Application/AppDelegate.swift \
+            Apelin/DaemonClient.swift \
+            Apelin/DaemonConnectionRecovery.swift \
+            Apelin/DaemonWakeup.swift \
             Apelin/Interface/Chats/ChatActions.swift \
             Apelin/Interface/Chats/ChatCompactionBanner.swift \
             Apelin/Interface/Chats/ChatContextUsage.swift \
@@ -103,6 +106,7 @@ jobs:
             Apelin/Interface/Chats/Messages/ChatNoticeRow.swift \
             Apelin/Interface/Chats/ModelCheckController.swift \
             Apelin/Interface/Chats/RelayAccountController.swift \
+            Apelin/Interface/Components/Error+Message.swift \
             Apelin/Interface/Root/RootInterfaceController.swift \
             Apelind/Dispatch/AgentHandler.swift \
             Apelind/Session/Agent/AgentConversationRules.swift \
@@ -144,6 +148,7 @@ jobs:
             Packages/ApelinKit/Tests/ApelinProtocolTests/ApelinProtocolTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/LongTaskOptionsTests.swift \
             Tests/ChatTranscript/CompactionContinuationCheck.swift \
+            Tests/ChatTranscript/DaemonRecoveryCheck.swift \
             Tests/ChatTranscript/DeferredDraftsCheck.swift \
             Tests/ChatTranscript/RelaySelectionCheck.swift \
             Tests/ChatTranscript/TurnUsageCheck.swift \
