@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '6b8fb459dab923713b999176f6be33ce70f92a71e1e4ead9b92de5d5e556ed7f  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '8dec2c4c443fe298f2916719c34b29ad7140baee2677c713636827305d5dbdf1  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -90,6 +90,7 @@ jobs:
           cd source/Apelin-fixed
           swiftformat Apelin/DaemonClient.swift \
             Apelin/Interface/Chats/ChatActions.swift \
+            Apelin/Interface/Chats/ChatCompactionBanner.swift \
             Apelin/Interface/Chats/ChatContextUsage.swift \
             Apelin/Interface/Chats/ChatController.swift \
             Apelin/Interface/Chats/ChatLongTaskController.swift \
@@ -97,10 +98,12 @@ jobs:
             Apelin/Interface/Chats/ChatSearchController.swift \
             Apelin/Interface/Chats/ChatStore.swift \
             Apelin/Interface/Chats/ChatTranscript.swift \
+            Apelin/Interface/Chats/Composer/ComposerView.swift \
             Apelin/Interface/Chats/Messages/ChatMessage.swift \
             Apelin/Interface/Chats/Messages/ChatNoticeRow.swift \
             Apelin/Interface/Chats/ModelCheckController.swift \
             Apelin/Interface/Chats/RelayAccountController.swift \
+            Apelin/Interface/Root/RootInterfaceController.swift \
             Apelind/Dispatch/AgentHandler.swift \
             Apelind/Session/Agent/AgentConversationRules.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Credentials/RelayCredentialPool.swift \
@@ -117,6 +120,7 @@ jobs:
             Packages/ApelinAgent/Sources/ApelinAgentWorker/AgentWorker.swift \
             Packages/ApelinAgent/Sources/ApelinAgentWorker/SignIn/AccountDesk.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/AgentModelProbeRunnerTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/CompactionTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/LongLogTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/LongTaskContinuationStateTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/LongTaskContinuationTests.swift \
@@ -139,8 +143,11 @@ jobs:
             Packages/ApelinKit/Tests/ApelinCoreTests/ModelCheckTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/ApelinProtocolTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/LongTaskOptionsTests.swift \
+            Tests/ChatTranscript/CompactionContinuationCheck.swift \
+            Tests/ChatTranscript/DeferredDraftsCheck.swift \
             Tests/ChatTranscript/RelaySelectionCheck.swift \
             Tests/ChatTranscript/TurnUsageCheck.swift \
+            Tests/ChatTranscript/main.swift \
             Tests/SessionHost/ToolchainEndToEnd.swift \
             Tests/SessionHost/main.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
       - name: Check project invariants
