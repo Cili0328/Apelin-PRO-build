@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo 'c75759538a36fdab7312bc4a5419b1ef88ac4bed1914f40448f9df9fdf34499a  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'e0dbc8a3c8266f2ed49c8cfd7882f80a6ca38149d2241e30f159f6df4689225e  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -93,6 +93,10 @@ jobs:
             Apelin/DaemonConnectionRecovery.swift \
             Apelin/DaemonWakeup.swift \
             Apelin/Interface/Chats/ChatActions.swift \
+            Apelin/Interface/Chats/ChatBackgroundController.swift \
+            Apelin/Interface/Chats/ChatBackgroundImage.swift \
+            Apelin/Interface/Chats/ChatBackgroundStyle.swift \
+            Apelin/Interface/Chats/ChatBackgroundView.swift \
             Apelin/Interface/Chats/ChatCompactionBanner.swift \
             Apelin/Interface/Chats/ChatContextUsage.swift \
             Apelin/Interface/Chats/ChatController.swift \
@@ -151,6 +155,7 @@ jobs:
             Packages/ApelinKit/Tests/ApelinCoreTests/ModelCheckTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/ApelinProtocolTests.swift \
             Packages/ApelinKit/Tests/ApelinProtocolTests/LongTaskOptionsTests.swift \
+            Tests/ChatTranscript/ChatBackgroundCheck.swift \
             Tests/ChatTranscript/CompactionContinuationCheck.swift \
             Tests/ChatTranscript/DaemonRecoveryCheck.swift \
             Tests/ChatTranscript/DeferredDraftsCheck.swift \
