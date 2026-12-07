@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo 'a2103ab0b4b0ab08c5164fedbea022cd526778a1e90fe16bdd7e85f8502c6cde  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '2ce14f9e6b2f85ae70ad219bfdbc27df5fd82f131fa847e1433c39d7a79b5a56  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
