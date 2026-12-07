@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '8babf7afd3b7b88cd83110e4f181bdc4b370646e09f5abdb4e0390410dae4b2e  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'a2103ab0b4b0ab08c5164fedbea022cd526778a1e90fe16bdd7e85f8502c6cde  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -89,6 +89,7 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           swiftformat Apelin/Application/AppDelegate.swift \
+            Apelin/Interface/Settings/SettingsBackgroundStore.swift \
             Apelin/Interface/Settings/SettingsViewController.swift \
             Apelin/Interface/Settings/SettingsGlassButton.swift \
             Apelin/Interface/Chats/ChatGlassView.swift \
@@ -168,6 +169,7 @@ jobs:
             Tests/ChatTranscript/DaemonRecoveryCheck.swift \
             Tests/ChatTranscript/DeferredDraftsCheck.swift \
             Tests/ChatTranscript/RelaySelectionCheck.swift \
+            Tests/ChatTranscript/SettingsBackgroundCheck.swift \
             Tests/ChatTranscript/TurnUsageCheck.swift \
             Tests/ChatTranscript/main.swift \
             Tests/SessionHost/ToolchainEndToEnd.swift \
