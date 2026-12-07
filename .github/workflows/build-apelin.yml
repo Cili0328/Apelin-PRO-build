@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '8af78e9f4b158ddf8dbf949ee3ea6e6e5d33ba6aa07965ead46414c20b454f74  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo '4dc8f0822bc41514f701c5512ab9383a03b2537caeac66a82bbdd8a7e394b11b  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -89,6 +89,14 @@ jobs:
           set -euo pipefail
           cd source/Apelin-fixed
           swiftformat Apelin/Application/AppDelegate.swift \
+            Apelin/Interface/Settings/SettingsViewController.swift \
+            Apelin/Interface/Settings/SettingsGlassButton.swift \
+            Apelin/Interface/Chats/ChatGlassView.swift \
+            Apelin/Interface/Chats/ChatReplySpeech.swift \
+            Apelin/Interface/Chats/ContextMeterView.swift \
+            Apelin/Interface/Chats/Messages/ChatMessageRow.swift \
+            Apelin/Interface/Chats/Composer/Sections/ComposerModelBar.swift \
+            Apelin/Interface/Chats/Composer/Supplement/ComposerBlockButton.swift \
             Apelin/DaemonClient.swift \
             Apelin/DaemonConnectionRecovery.swift \
             Apelin/DaemonWakeup.swift \
@@ -164,6 +172,12 @@ jobs:
             Tests/ChatTranscript/main.swift \
             Tests/SessionHost/ToolchainEndToEnd.swift \
             Tests/SessionHost/main.swift 2>&1 | tee "$GITHUB_WORKSPACE/format.log"
+      - name: Verify speech and glass source contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd source/Apelin-fixed
+          python3 -B -m unittest discover -s Tests/ChatReplySpeech -p 'test_*.py' -v 2>&1 | tee "$GITHUB_WORKSPACE/ui-contracts.log"
       - name: Check project invariants
         shell: bash
         run: |
