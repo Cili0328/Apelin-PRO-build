@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '3fb5a991675bfb7fab0958b026f28b3f0b8e6ffb5f78054a98f98422eab1e450  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'c75759538a36fdab7312bc4a5419b1ef88ac4bed1914f40448f9df9fdf34499a  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -134,6 +134,7 @@ jobs:
             Packages/ApelinAgent/Tests/ApelinAgentTests/RelayCredentialPoolTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/RelayImageTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/RelayReasoningTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/ScriptedSessionTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentWorkerTests/EventRelayTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentWorkerTests/RelayAccountDeskTests.swift \
             Packages/ApelinKit/Sources/ApelinConsole/ConsoleRunner.swift \
