@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '2ce14f9e6b2f85ae70ad219bfdbc27df5fd82f131fa847e1433c39d7a79b5a56  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
+          echo 'b6bf6f090a09eb042640369d1fd2dbf48aface31a41b547cd8a9750b5aa4f0aa  Apelin-fixed-source.tar.gz' | shasum -a 256 -c -
           mkdir source
           tar -xzf Apelin-fixed-source.tar.gz -C source
           python3 - <<'PY'
@@ -131,6 +131,7 @@ jobs:
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSession.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSessionConfiguration.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/AgentSessionEvent.swift \
+            Packages/ApelinAgent/Sources/ApelinAgent/Session/ContextCompactionPolicy.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/LongTaskContinuationState.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/NetworkRecovery.swift \
             Packages/ApelinAgent/Sources/ApelinAgent/Session/ProviderContinuationRouting.swift \
@@ -139,6 +140,7 @@ jobs:
             Packages/ApelinAgent/Sources/ApelinAgentWorker/SignIn/AccountDesk.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/AgentModelProbeRunnerTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/CompactionTests.swift \
+            Packages/ApelinAgent/Tests/ApelinAgentTests/ContextCompactionPolicyTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/DeepSeekProviderTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/LongLogTests.swift \
             Packages/ApelinAgent/Tests/ApelinAgentTests/LongTaskContinuationStateTests.swift \
@@ -192,7 +194,7 @@ jobs:
         run: |
           set -euo pipefail
           cd source/Apelin-fixed
-          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayImageTests|DeepSeekProviderTests|ChatAttachmentsTests|FileReadImageTests|RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests|AgentModelProbeRunnerTests|LongTask|LongLogTests|ProviderContinuation|NetworkRecoveryTests|CompactionTests|EventRelayTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
+          swift test --no-parallel --package-path Packages/ApelinAgent --filter 'RelayImageTests|DeepSeekProviderTests|ChatAttachmentsTests|FileReadImageTests|RelayCredentialPoolTests|RelayAccountDeskTests|RelayReasoningTests|AgentModelProbeRunnerTests|LongTask|LongLogTests|ProviderContinuation|NetworkRecoveryTests|CompactionTests|ContextCompactionPolicyTests|EventRelayTests' 2>&1 | tee "$GITHUB_WORKSPACE/relay-tests.log"
       - name: Run Swift regression harness
         timeout-minutes: 45
         shell: bash
